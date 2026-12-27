@@ -68,7 +68,7 @@ fi
 # 3.2 下载针对 MIPSLE 架构的 Clash.Meta (Mihomo) 软浮点核心 (保留 ELF 原生格式，严禁 UPX 压缩破坏 Go 内存段)
 if [ ! -f "${SC_PKG_DIR}/dist/CrashCore" ]; then
     echo "    下载针对 MIPSLE 优化的 Clash.Meta 软浮点核心..."
-    META_URL="https://github.com/MetaCubeX/Clash.Meta/releases/download/v1.16.0/Clash.Meta-linux-mipsle-softfloat-v1.16.0.gz"
+    META_URL="https://github.com/MetaCubeX/mihomo/releases/download/v1.18.9/mihomo-linux-mipsle-softfloat-v1.18.9.gz"
     curl -fL --retry 3 -o "${SC_TMP}/meta.gz" "${META_URL}"
     gzip -d "${SC_TMP}/meta.gz"
     cp -f "${SC_TMP}/meta" "${SC_PKG_DIR}/dist/CrashCore"
