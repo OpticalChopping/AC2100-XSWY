@@ -119,6 +119,7 @@ cat > "${SC_PKG_DIR}/shellcrash-service.sh" <<'EOF'
 
 CRASH_DIR="/tmp/ShellCrash"
 RO_DIR="/etc_ro/ShellCrash"
+export SAFE_PATHS="${RO_DIR}/ui"
 CONF_DIR="${CRASH_DIR}"
 CONF_FILE="${CRASH_DIR}/config.yaml"
 PID_FILE="/var/run/CrashCore.pid"
