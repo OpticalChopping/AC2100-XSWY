@@ -68,7 +68,7 @@ fi
 # 3.2 下载针对 MIPSLE 架构的 Clash.Meta (Mihomo) 软浮点核心 (保留 ELF 原生格式，严禁 UPX 压缩破坏 Go 内存段)
 if [ ! -f "${SC_PKG_DIR}/dist/CrashCore" ]; then
     echo "    下载针对 MIPSLE 优化的 Clash.Meta 软浮点核心..."
-    META_URL="https://github.com/MetaCubeX/mihomo/releases/download/v1.19.25/mihomo-linux-mipsle-softfloat-v1.19.25.gz"
+    META_URL="https://github.com/MetaCubeX/mihomo/releases/download/v1.19.24/mihomo-linux-mipsle-softfloat-v1.19.24.gz"
     curl -fL --retry 3 -o "${SC_TMP}/meta.gz" "${META_URL}"
     gzip -d "${SC_TMP}/meta.gz"
     cp -f "${SC_TMP}/meta" "${SC_PKG_DIR}/dist/CrashCore"
@@ -105,6 +105,7 @@ if [ ! -f "${SC_PKG_DIR}/dist/Country.mmdb" ]; then
         cp -f "${SC_PKG_DIR}/dist/Country.mmdb" "${SC_PKG_DIR}/dist/geoip.metadb"
     fi
 fi
+rm -f "${SC_PKG_DIR}/dist/geoip.metadb" "${SC_PKG_DIR}/dist/ShellCrash.tar.gz"
 rm -rf "${SC_TMP}"
 
 # 3.5 编写 ShellCrash 服务启动与透明代理控制脚本 (shellcrash-service.sh)
@@ -141,7 +142,7 @@ init_env() {
     fi
     # 挂载离线 GeoIP 数据库，彻底杜绝联网下载与证书报错
     [ -f "${RO_DIR}/Country.mmdb" ] && ln -sf "${RO_DIR}/Country.mmdb" "${CRASH_DIR}/Country.mmdb"
-    [ -f "${RO_DIR}/geoip.metadb" ] && ln -sf "${RO_DIR}/geoip.metadb" "${CRASH_DIR}/geoip.metadb"
+    [ -f "${RO_DIR}/Country.mmdb" ] && ln -sf "${RO_DIR}/Country.mmdb" "${CRASH_DIR}/geoip.metadb"
 }
 
 # 配置透明代理 iptables 转发规则
