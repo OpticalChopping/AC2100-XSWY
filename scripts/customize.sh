@@ -99,8 +99,8 @@ fi
 # 3.4 下载精简版离线 GeoIP 数据库 (仅约 400KB，彻底解决未联网时 can't download MMDB 致命崩溃)
 if [ ! -f "${SC_PKG_DIR}/dist/Country.mmdb" ]; then
     echo "    下载轻量级离线 Country.mmdb 数据库..."
-    curl -fL --retry 3 -o "${SC_PKG_DIR}/dist/Country.mmdb" "https://fastly.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/Country.mmdb" || \
-    curl -fL --retry 3 -o "${SC_PKG_DIR}/dist/Country.mmdb" "https://raw.githubusercontent.com/alecthw/mmdb_china_ip_list/release/Country.mmdb" || true
+    curl -fL --retry 3 -o "${SC_PKG_DIR}/dist/Country.mmdb" "https://fastly.jsdelivr.net/gh/Hackl0us/GeoIP2-CN@release/Country.mmdb" || \
+    curl -fL --retry 3 -o "${SC_PKG_DIR}/dist/Country.mmdb" "https://raw.githubusercontent.com/Hackl0us/GeoIP2-CN/release/Country.mmdb" || true
     if [ -f "${SC_PKG_DIR}/dist/Country.mmdb" ]; then
         cp -f "${SC_PKG_DIR}/dist/Country.mmdb" "${SC_PKG_DIR}/dist/geoip.metadb"
     fi
